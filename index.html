@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <!-- =========================================================================
+       القسم الأول: إعدادات الصفحة وتوافق الجوال (PWA & Meta Tags)
+       المهمة: ضبط اللغة، مقاس الشاشة، وربط ملف manifest لتثبيت التطبيق كأيقونة.
+  ========================================================================= -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>نظام متابعة المهام</title>
+
+  <!-- ربط ملف إعدادات التطبيق -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- إعدادات شاشة كاملة لأجهزة الآيفون (Safari) والأندرويد -->
+  <meta name="theme-color" content="#4338ca">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="متابعة المهام">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <!-- =========================================================================
+       القسم الثاني: تنسيق الإطار الكامل (Full-Screen Iframe)
+       المهمة: إزالة الهوامش وجعل تطبيق جوجل يملأ الشاشة بالكامل بدون أشرطة.
+  ========================================================================= -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       القسم الثالث: حاوية التطبيق
+       المهمة: عرض تطبيق Google Apps Script داخل الصفحة بدون شريط التحذير.
+       ⚠️ استبدل الرابط أدناه برابط النشر الخاص بك (الذي ينتهي بـ /exec)
+  ========================================================================= -->
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbzZWt4uwKtbcC1ZEJOroWIF--vfnwm8oN6_qaOxANgBKNYwq8IljMr84E4rpv1DLNvS/exec" 
+    allow="camera; microphone; clipboard-read; clipboard-write"
+    allowfullscreen>
+  </iframe>
+
+</body>
+</html>
